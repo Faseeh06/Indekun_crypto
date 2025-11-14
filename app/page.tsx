@@ -21,7 +21,7 @@ import {
   CreditCard,
   Info,
   LayoutGrid,
-  Menu,
+  AlignJustify,
   ChevronLeft,
   Bell,
   BellOff,
@@ -39,6 +39,7 @@ import {
 
 export default function Page() {
   const [isReceiveModalOpen, setIsReceiveModalOpen] = useState(false)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   
   // Dummy portfolio data with variation
   const portfolioData = [
@@ -61,69 +62,87 @@ export default function Page() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="grid lg:grid-cols-[220px_1fr]">
+        {/* Mobile Menu Button */}
+        <button 
+          className="lg:hidden fixed top-4 left-4 z-50 w-10 h-10 rounded-md bg-card border border-border flex items-center justify-center"
+          onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+        >
+          <AlignJustify className="h-5 w-5" />
+        </button>
+
         {/* Sidebar */}
-        <aside className="border-r border-border" style={{ backgroundColor: '#222526' }}>
-          <div className="flex h-14 items-center justify-between px-4">
-            <div className="flex items-center gap-2">
-              <Menu className="h-5 w-5" />
-              <span className="text-lg font-semibold">MENU</span>
+        <aside 
+          className={`
+            fixed lg:static inset-y-0 left-0 z-40 w-[220px] border-r border-border transform transition-transform duration-300 ease-in-out
+            ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+          `}
+          style={{ backgroundColor: '#222526' }}
+        >
+          <div className="flex h-14 items-center justify-between px-4 pt-4">
+            <div className="flex items-center">
+              <span className="text-xs text-muted-foreground font-semibold">MENU</span>
             </div>
-            <ChevronLeft className="h-5 w-5" />
+            <div 
+              className="w-6 h-6 rounded-full border border-white flex items-center justify-center cursor-pointer hover:opacity-80 transition-opacity"
+              onClick={() => setIsSidebarOpen(false)}
+            >
+              <ChevronLeft className="h-3 w-3 text-white" />
+            </div>
           </div>
           
           <nav className="space-y-2 px-3 py-4">
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <LayoutGrid className="h-4 w-4" />
               Portfolio
             </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <TrendingUp className="h-4 w-4" />
               Market
             </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <Users className="h-4 w-4" />
               Accounts
             </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <Compass className="h-4 w-4" />
               Discover
             </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <Send className="h-4 w-4" />
               Send
             </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <Download className="h-4 w-4" />
               Receive
             </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <Coins className="h-4 w-4" />
               Yield
               <Badge className="ml-auto bg-primary text-primary-foreground text-xs px-1.5 py-0">New</Badge>
             </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <ShoppingCart className="h-4 w-4" />
               Buy / Sell
             </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <Repeat className="h-4 w-4" />
               Swap
             </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <UserPlus className="h-4 w-4" />
               Refer a friend
               <Badge className="ml-auto bg-primary text-primary-foreground text-xs px-1.5 py-0">$20</Badge>
             </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <CreditCard className="h-4 w-4" />
               Card
             </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <Info className="h-4 w-4" />
               Recover
               <Badge className="ml-auto bg-primary text-primary-foreground text-xs px-1.5 py-0">New</Badge>
             </Button>
-            <Button variant="ghost" className="w-full justify-start gap-3 text-xs hover:bg-muted/50 transition-colors">
+            <Button variant="ghost" className="w-full justify-start gap-3 text-xs transition-all duration-200 rounded-md sidebar-button-hover">
               <Wallet className="h-4 w-4" />
               My Ledger
               <div className="ml-auto h-2 w-2 rounded-full bg-blue-500"></div>
@@ -131,19 +150,22 @@ export default function Page() {
           </nav>
 
           <div className="absolute bottom-4 left-3 right-3">
-            <div className="text-xs text-muted-foreground mb-2">STARRED ACCOUNTS</div>
-            <div className="flex items-center justify-center py-8">
-              <div className="text-center">
-                <div className="text-xs text-muted-foreground">Star an account to display it</div>
-              </div>
-            </div>
+            <div className="text-xs text-muted-foreground font-semibold mb-2">STARRED ACCOUNTS</div>
           </div>
         </aside>
 
+        {/* Overlay for mobile */}
+        {isSidebarOpen && (
+          <div 
+            className="lg:hidden fixed inset-0 bg-black/50 z-30"
+            onClick={() => setIsSidebarOpen(false)}
+          />
+        )}
+
         {/* Main Content */}
-        <main className="bg-background">
+        <main className="bg-background lg:ml-0">
           {/* Top Bar */}
-          <div className="flex h-14 items-center justify-end gap-3 border-b border-border px-6">
+          <div className="flex h-14 items-center justify-end gap-4 px-16 lg:px-6">
             <Button
               variant="ghost"
               size="sm"
@@ -153,13 +175,18 @@ export default function Page() {
               <Download className="h-4 w-4" />
               Receive
             </Button>
+            <div className="h-4 w-px bg-border"></div>
             <div className="flex items-center gap-2 text-sm">
               <div className="h-2 w-2 rounded-full bg-green-500"></div>
               <span>Synchronized</span>
             </div>
+            <div className="h-4 w-px bg-border"></div>
             <Bell className="h-5 w-5 cursor-pointer" />
+            <div className="h-4 w-px bg-border"></div>
             <BellOff className="h-5 w-5 cursor-pointer" />
+            <div className="h-4 w-px bg-border"></div>
             <HelpCircle className="h-5 w-5 cursor-pointer" />
+            <div className="h-4 w-px bg-border"></div>
             <Settings className="h-5 w-5 cursor-pointer" />
           </div>
 
@@ -222,7 +249,7 @@ export default function Page() {
                 </div>
 
                 {/* Warning Message */}
-                <div className="bg-background/50 rounded-lg p-4 flex gap-3">
+                <div className="bg-background/50 p-4 flex gap-3">
                   <AlertCircle className="h-5 w-5 text-muted-foreground flex-shrink-0 mt-0.5" />
                   <div className="text-xs text-muted-foreground">
                     <p className="mb-1">
@@ -260,18 +287,18 @@ export default function Page() {
           </Dialog>
 
           {/* Notification Banner */}
-          <div className="mx-6 mt-6 flex items-center justify-between rounded-lg bg-gradient-to-r from-indigo-500/90 to-purple-500/90 p-4">
+          <div className="mx-6 mt-6 flex items-center justify-between px-4 py-2.5 rounded-lg" style={{ background: 'linear-gradient(to right, #6f63c0, #9b8cea)' }}>
             <div>
               <div className="font-semibold text-white">OS update available</div>
               <div className="text-sm text-white/80">Version 2.41</div>
             </div>
-            <Button variant="secondary" size="sm" className="bg-white text-gray-900 hover:bg-white/90">
+            <Button variant="secondary" size="sm" className="bg-white text-gray-900 hover:bg-white/90 rounded-full font-normal">
               Go to My Ledger
             </Button>
           </div>
 
           {/* Action Cards */}
-          <div className="grid grid-cols-3 gap-4 px-6 mt-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 px-6 mt-6">
             <Card className="bg-card p-4 flex flex-row items-center gap-4 cursor-pointer hover:bg-card/80 transition-colors">
               <div className="rounded-full p-2 flex-shrink-0" style={{ backgroundColor: '#303234' }}>
                 <ShoppingCart className="h-4 w-4" />
@@ -302,12 +329,12 @@ export default function Page() {
           </div>
 
           {/* Main Content Grid */}
-          <div className="grid grid-cols-3 gap-4 px-6 mt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 px-6 mt-6">
             {/* Portfolio Balance */}
-            <Card className="col-span-2 bg-card p-6">
+            <Card className="lg:col-span-2 bg-card p-6">
               <div className="mb-6">
                 <div className="text-sm text-muted-foreground mb-2">Portfolio balance</div>
-                <div className="flex items-start justify-between gap-3 mb-6">
+                <div className="flex flex-col md:flex-row items-start md:justify-between gap-3 mb-6">
                   <div className="flex flex-col">
                     <div className="text-3xl font-bold">$ ***</div>
                     <div className="flex items-center gap-1 text-red-500 text-sm">
@@ -315,7 +342,7 @@ export default function Page() {
                       <span>4 % (-$***)</span>
                     </div>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 flex-wrap">
                     <Button size="sm" variant="ghost" className="text-xs border border-border rounded-[1px] bg-transparent hover:bg-transparent">1D</Button>
                     <Button size="sm" variant="ghost" className="text-xs border border-border rounded-[1px] bg-transparent hover:bg-transparent">1W</Button>
                     <Button size="sm" variant="ghost" className="text-xs border border-primary rounded-[1px] bg-transparent text-primary hover:bg-transparent">1M</Button>
@@ -334,7 +361,9 @@ export default function Page() {
                   >
                     <defs>
                       <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#68648a" stopOpacity={0.5} />
+                        <stop offset="0%" stopColor="#68648a" stopOpacity={0.8} />
+                        <stop offset="30%" stopColor="#68648a" stopOpacity={0.4} />
+                        <stop offset="60%" stopColor="#68648a" stopOpacity={0.2} />
                         <stop offset="100%" stopColor="#68648a" stopOpacity={0} />
                       </linearGradient>
                     </defs>
@@ -406,15 +435,22 @@ export default function Page() {
 
               <div className="space-y-4">
                 {[
-                  { rank: 1, name: "Tokenize Xchange", symbol: "TKX", change: "106.25 %", value: "$43.83", icon: "🔶" },
-                  { rank: 2, name: "Bitget Token", symbol: "BGB", change: "147.05 %", value: "$6.66", icon: "💠" },
-                  { rank: 3, name: "Virtuals Protocol", symbol: "VIRTUAL", change: "134.21 %", value: "$3.56", icon: "⚪" },
-                  { rank: 4, name: "Sui", symbol: "SUI", change: "9.7 %", value: "$4.50", icon: "🔵" },
-                  { rank: 5, name: "Aave", symbol: "AAVE", change: "7.99 %", value: "$292.63", icon: "🟣" },
+                  { rank: 1, name: "Tokenize Xchange", symbol: "TKX", change: "106.25 %", value: "$43.83", image: "/tokenize xchange.jpg" },
+                  { rank: 2, name: "Bitget Token", symbol: "BGB", change: "147.05 %", value: "$6.66", image: "/bitget.png" },
+                  { rank: 3, name: "Virtuals Protocol", symbol: "VIRTUAL", change: "134.21 %", value: "$3.56", image: "/virtuals protocol.png" },
+                  { rank: 4, name: "Sui", symbol: "SUI", change: "9.7 %", value: "$4.50", image: "/sui.jpeg" },
+                  { rank: 5, name: "Aave", symbol: "AAVE", change: "7.99 %", value: "$292.63", image: "/aave.avif" },
                 ].map((token) => (
                   <div key={token.rank} className="flex items-center gap-3">
                     <div className="text-muted-foreground text-sm w-4">{token.rank}</div>
-                    <div className="text-2xl">{token.icon}</div>
+                    <div className="w-8 h-8 relative flex-shrink-0">
+                      <Image
+                        src={token.image}
+                        alt={token.name}
+                        fill
+                        className="object-contain rounded"
+                      />
+                    </div>
                     <div className="flex-1">
                       <div className="text-sm font-medium">{token.name}</div>
                       <div className="text-xs text-muted-foreground">{token.symbol}</div>
@@ -431,10 +467,10 @@ export default function Page() {
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-2">
-                <Button variant="secondary" className="w-full bg-white text-gray-900 hover:bg-white/90">
+                <Button variant="secondary" className="w-full bg-white text-gray-900 hover:bg-white/90 rounded-full font-normal">
                   Swap
                 </Button>
-                <Button variant="default" className="w-full bg-primary hover:bg-primary/90">
+                <Button variant="default" className="w-full bg-primary hover:bg-primary/90 rounded-full font-normal">
                   Buy
                 </Button>
               </div>
@@ -445,7 +481,7 @@ export default function Page() {
           <div className="px-6 mt-6 pb-6">
             <Card className="bg-card p-6">
               <div className="text-sm font-semibold mb-4">Asset allocation (15)</div>
-              <div className="grid grid-cols-[1fr_1fr_2fr] gap-4 text-xs text-muted-foreground mb-2">
+              <div className="hidden md:grid grid-cols-[1fr_1fr_2fr] gap-4 text-xs text-muted-foreground mb-2">
                 <div>Asset</div>
                 <div>Price</div>
                 <div>Allocation</div>
@@ -456,7 +492,7 @@ export default function Page() {
                   { name: "Ethereum", symbol: "ETH", price: "$3,207.59", allocation: 0.82, image: "/ethereum.png" },
                   { name: "Ripple", symbol: "XRP", price: "$2.58", allocation: 0.86, image: "/ripple.png" },
                 ].map((asset, i) => (
-                  <div key={i} className="grid grid-cols-[1fr_1fr_2fr] gap-4 items-center">
+                  <div key={i} className="grid grid-cols-1 md:grid-cols-[1fr_1fr_2fr] gap-4 items-center">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 relative flex-shrink-0">
                         <Image

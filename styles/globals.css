@@ -53,3 +53,9 @@
     font-family: var(--font-roboto), sans-serif;
   }
 }
+
+@layer utilities {
+  .sidebar-button-hover:hover {
+    background-color: #3b3d3f !important;
+  }
+}
